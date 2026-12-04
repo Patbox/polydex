@@ -184,8 +184,8 @@ public class FakeWorld extends Level implements LightChunk {
     public FakeWorld(WritableLevelData properties, ResourceKey<Level> registryRef, RegistryAccess manager,
                       FeatureFlagSet featureSet,
                       RecipeAccess recipeManager, Holder<DimensionType> dimensionType,
-                      boolean isClient, boolean debugWorld, long seed) {
-        super(properties, registryRef, manager, dimensionType, isClient, debugWorld, seed, 0);
+                      boolean isClient) {
+        super(properties, registryRef, manager, dimensionType, isClient,  0);
         this.recipeManager = recipeManager;
         this.featureSet = featureSet;
     }
@@ -198,9 +198,7 @@ public class FakeWorld extends Level implements LightChunk {
                 server.overworld().enabledFeatures(),
                 server.getRecipeManager(),
                 Holder.direct(server.overworld().dimensionType()),
-                false,
-                true,
-                1
+                false
         );
     }
 
@@ -222,11 +220,6 @@ public class FakeWorld extends Level implements LightChunk {
     @Override
     public void explode(@Nullable Entity entity, @Nullable DamageSource damageSource, @Nullable ExplosionDamageCalculator behavior, double x, double y, double z, float power, boolean createFire, ExplosionInteraction explosionSourceType, ParticleOptions smallParticle, ParticleOptions largeParticle, WeightedList<ExplosionParticleInfo> blockParticles, Holder<SoundEvent> soundEvent) {
 
-    }
-
-    @Override
-    public String gatherChunkSourceStats() {
-        return "FakeWorld!";
     }
 
     @Override
@@ -352,7 +345,7 @@ public class FakeWorld extends Level implements LightChunk {
     }
 
     @Override
-    public Holder<Biome> getUncachedNoiseBiome(int biomeX, int biomeY, int biomeZ) {
+    public Holder<Biome> getUncachedBiome(int x, int y, int z) {
         return this.registryAccess().lookupOrThrow(Registries.BIOME).getOrThrow(Biomes.PLAINS);
     }
 

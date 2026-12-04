@@ -2,6 +2,7 @@ package eu.pb4.polydex.impl.search;
 
 import eu.pb4.polydex.impl.PolydexImpl;
 import eu.pb4.polydex.mixin.TranslatableContentsAccessor;
+import net.minecraft.util.Unit;
 import xyz.nucleoid.server.translations.api.LocalizationTarget;
 
 import java.util.ArrayList;
@@ -37,7 +38,7 @@ public class TextTranslationUtils {
         return b.toString();
     }
 
-    private static void visitText(LanguageHandler lang, Component text, FormattedText.ContentConsumer<?> visitor) {
+    private static void visitText(LanguageHandler lang, Component text, FormattedText.ContentConsumer<Unit> visitor) {
         if (text.getContents() instanceof TranslatableContents content) {
             var translation = lang.get(content.getKey(), content.getFallback());
             if (content.getArgs().length == 0) {
@@ -47,12 +48,12 @@ public class TextTranslationUtils {
                     if (stringVisitable instanceof Component text1) {
                         visitText(lang, text1, visitor);
                     } else {
-                        stringVisitable.visit(visitor);
+                        stringVisitable.visit(visitor, Unit.INSTANCE);
                     }
                 });
             }
         } else {
-            text.getContents().visit(visitor);
+            text.getContents().visitUnbounded(visitor);
         }
         for (var s : text.getSiblings()) {
             visitText(lang, s, visitor);
